@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كارثة الفيضانات - Sel Felaketi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --accent1: #c0392b;
+    --accent2: #2980b9;
+    --accent3: #27ae60;
+    --accent4: #8e44ad;
+    --accent5: #e67e22;
+    --accent6: #16a085;
+    --accent7: #d35400;
+    --accent8: #2c3e50;
+    --gold: #b7860b;
+    --text: #1a1a2e;
+    --subtext: #555;
+    --border: #e0d5c5;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(192,57,43,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(41,128,185,0.04) 0%, transparent 50%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 40px 20px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  header .subtitle-tr {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    margin-bottom: 8px;
+  }
+
+  header .title-tr {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .wave svg { display: block; width: 100%; height: 40px; }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent8);
+    text-align: center;
+    margin: 40px 0 24px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  }
+
+  /* Full text card */
+  .full-text-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+    line-height: 2.4;
+  }
+
+  .full-text-card .dialog-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-direction: row;
+    direction: rtl;
+  }
+
+  .speaker-badge {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .speaker-ahmad .speaker-badge { background: rgba(192,57,43,0.1); color: var(--accent1); border: 1px solid rgba(192,57,43,0.25); }
+  .speaker-yusuf .speaker-badge { background: rgba(41,128,185,0.1); color: var(--accent2); border: 1px solid rgba(41,128,185,0.25); }
+
+  .dialog-text {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 20px;
+    line-height: 2.2;
+    flex: 1;
+    text-align: right;
+  }
+
+  .speaker-ahmad .dialog-text { color: #1a1a2e; }
+  .speaker-yusuf .dialog-text { color: #1a1a2e; }
+
+  /* Colorful words in full text */
+  .w1 { color: #c0392b; } .w2 { color: #2980b9; } .w3 { color: #27ae60; }
+  .w4 { color: #8e44ad; } .w5 { color: #e67e22; } .w6 { color: #16a085; }
+  .w7 { color: #d35400; } .w8 { color: #c0392b; } .w9 { color: #2980b9; }
+  .w10 { color: #27ae60; } .w11 { color: #8e44ad; } .w12 { color: #e67e22; }
+
+  /* Sentence cards */
+  .sentence-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .sentence-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    border-radius: 0 20px 20px 0;
+  }
+
+  .card-ahmad::before { background: var(--accent1); }
+  .card-yusuf::before { background: var(--accent2); }
+
+  .card-speaker {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+  }
+
+  .card-ahmad .card-speaker { background: rgba(192,57,43,0.1); color: var(--accent1); }
+  .card-yusuf .card-speaker { background: rgba(41,128,185,0.1); color: var(--accent2); }
+
+  /* Arabic sentence with colored words */
+  .arabic-sentence {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 2.2;
+    text-align: right;
+    margin-bottom: 24px;
+    direction: rtl;
+  }
+
+  /* Word-by-word table */
+  .word-table-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    margin-bottom: 14px;
+  }
+
+  /* Global word-tr toggle button */
+  .word-tr-global-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: 2px solid var(--accent2);
+    background: linear-gradient(135deg, #f0f7ff, #eef5ff);
+    color: var(--accent2);
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 3px 12px rgba(41,128,185,0.15);
+  }
+
+  .word-tr-global-btn:hover {
+    background: var(--accent2);
+    color: white;
+    box-shadow: 0 5px 20px rgba(41,128,185,0.3);
+    transform: translateY(-2px);
+  }
+
+  .word-tr-global-btn.hidden-mode {
+    background: linear-gradient(135deg, #fff5f0, #fff0eb);
+    border-color: var(--accent1);
+    color: var(--accent1);
+    box-shadow: 0 3px 12px rgba(192,57,43,0.12);
+  }
+
+  .word-tr-global-btn.hidden-mode:hover {
+    background: var(--accent1);
+    color: white;
+  }
+
+  /* Hidden word-tr state — only hides Turkish text, keeps Arabic + border */
+  .word-tr-hidden .word-tr {
+    visibility: hidden;
+  }
+
+  .word-tr-hidden .word-pair {
+    cursor: pointer;
+    position: relative;
+  }
+
+  .word-tr-hidden .word-pair:hover .word-tr {
+    visibility: visible;
+  }
+
+  .word-tr-hidden .word-pair::after {
+    content: '👆';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    opacity: 0.4;
+  }
+
+  .words-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    direction: rtl;
+    margin-bottom: 24px;
+  }
+
+  .word-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    border: 1.5px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    min-width: 60px;
+  }
+
+  .word-pair:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .word-ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 18px;
+    font-weight: 600;
+    direction: rtl;
+  }
+
+  .word-tr {
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #666;
+    letter-spacing: 0.5px;
+    text-align: center;
+    direction: ltr;
+  }
+
+  /* Color classes for word pairs */
+  .pair-c1 { border-color: rgba(192,57,43,0.3); background: rgba(192,57,43,0.05); }
+  .pair-c1 .word-ar { color: #c0392b; }
+  .pair-c1 .word-tr { color: #c0392b; }
+
+  .pair-c2 { border-color: rgba(41,128,185,0.3); background: rgba(41,128,185,0.05); }
+  .pair-c2 .word-ar { color: #2980b9; }
+  .pair-c2 .word-tr { color: #2980b9; }
+
+  .pair-c3 { border-color: rgba(39,174,96,0.3); background: rgba(39,174,96,0.05); }
+  .pair-c3 .word-ar { color: #27ae60; }
+  .pair-c3 .word-tr { color: #27ae60; }
+
+  .pair-c4 { border-color: rgba(142,68,173,0.3); background: rgba(142,68,173,0.05); }
+  .pair-c4 .word-ar { color: #8e44ad; }
+  .pair-c4 .word-tr { color: #8e44ad; }
+
+  .pair-c5 { border-color: rgba(230,126,34,0.3); background: rgba(230,126,34,0.05); }
+  .pair-c5 .word-ar { color: #e67e22; }
+  .pair-c5 .word-tr { color: #e67e22; }
+
+  .pair-c6 { border-color: rgba(22,160,133,0.3); background: rgba(22,160,133,0.05); }
+  .pair-c6 .word-ar { color: #16a085; }
+  .pair-c6 .word-tr { color: #16a085; }
+
+  .pair-c7 { border-color: rgba(211,84,0,0.3); background: rgba(211,84,0,0.05); }
+  .pair-c7 .word-ar { color: #d35400; }
+  .pair-c7 .word-tr { color: #d35400; }
+
+  .pair-c8 { border-color: rgba(44,62,80,0.3); background: rgba(44,62,80,0.05); }
+  .pair-c8 .word-ar { color: #2c3e50; }
+  .pair-c8 .word-tr { color: #2c3e50; }
+
+  /* Translation box */
+  .translation-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+    direction: ltr;
+  }
+
+  .translation-toggle-btn:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(41,128,185,0.04);
+  }
+
+  .translation-toggle-btn .icon { font-size: 14px; transition: transform 0.3s; }
+  .translation-toggle-btn.open .icon { transform: rotate(180deg); }
+
+  .translation-box {
+    background: linear-gradient(135deg, #f0f7ff 0%, #f5f0ff 100%);
+    border: 1.5px solid #d0e8ff;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: #1a1a2e;
+    direction: ltr;
+    display: none;
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  .translation-box.visible { display: block; animation: slideDown 0.3s ease; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .translation-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  /* Q&A Section */
+  .qa-section {
+    margin-top: 48px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-number {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent1), #e74c3c);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .question-ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    margin-bottom: 16px;
+    padding-right: 0;
+    line-height: 1.9;
+  }
+
+  .qa-buttons {
+    display: flex;
+    gap: 10px;
+    direction: ltr;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .qa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--subtext);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .qa-btn.tr-btn:hover { border-color: var(--accent5); color: var(--accent5); }
+  .qa-btn.ans-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+  .qa-btn.open { background: rgba(39,174,96,0.07); border-color: var(--accent3); color: var(--accent3); }
+  .qa-btn.tr-open { background: rgba(230,126,34,0.07); border-color: var(--accent5); color: var(--accent5); }
+
+  .qa-box {
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    direction: ltr;
+    display: none;
+    margin-top: 6px;
+    margin-bottom: 8px;
+    animation: slideDown 0.3s ease;
+  }
+
+  .qa-box.visible { display: block; }
+
+  .qa-tr-box {
+    background: linear-gradient(135deg, #fff8f0 0%, #fff3e0 100%);
+    border: 1.5px solid #ffd699;
+    color: #7f4900;
+  }
+
+  .qa-ans-box {
+    background: linear-gradient(135deg, #f0fff4 0%, #e8f8ee 100%);
+    border: 1.5px solid #a8ddb5;
+    color: #1a5c2e;
+  }
+
+  .box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .qa-tr-box .box-label { color: #e67e22; }
+  .qa-ans-box .box-label { color: var(--accent3); }
+
+  .qa-ans-ar {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 18px;
+    font-weight: 600;
+    direction: rtl;
+    text-align: right;
+    color: #1a5c2e;
+    margin-bottom: 8px;
+  }
+
+  .qa-ans-tr {
+    font-size: 14px;
+    color: #2d7a47;
+    direction: ltr;
+    border-top: 1px solid #a8ddb5;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+
+  /* divider */
+  .divider {
+    text-align: center;
+    color: var(--border);
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 8px 0 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 1px;
+    font-family: 'Lato', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* Per-sentence word translation toggle */
+  .word-tr-single-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: #f8f9fa;
+    color: var(--subtext);
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .word-tr-single-btn:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(41,128,185,0.06);
+  }
+
+  .word-tr-single-btn.hiding {
+    border-color: var(--accent1);
+    color: var(--accent1);
+    background: rgba(192,57,43,0.05);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subtitle-tr">ARABİCA DERSİ · ARAPÇA DERS</div>
+  <h1>كَارِثَةُ الْفَيَضَانَاتِ</h1>
+  <div class="title-tr">Sel Felaketi</div>
+  <div class="wave">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path d="M0,20 C300,40 600,0 900,20 C1050,30 1150,10 1200,20 L1200,40 L0,40 Z" fill="#faf7f2"/>
+    </svg>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== FULL TEXT ===== -->
+  <div class="section-title">النَّصُّ الْكَامِلُ · Tam Metin</div>
+  <div class="full-text-card">
+
+    <div class="dialog-line speaker-ahmad">
+      <span class="speaker-badge">أَحْمَد</span>
+      <div class="dialog-text">
+        <span class="w1">هَلْ</span> <span class="w2">شَاهَدْتَ</span> <span class="w3">أَمْسِ</span> <span class="w4">كَارِثَةَ</span> <span class="w5">الْفَيَضَانَاتِ</span> <span class="w6">عَلَى</span> <span class="w7">شَاشَةِ</span> <span class="w8">التِّلِفَازِ</span>؟
+      </div>
+    </div>
+
+    <div class="dialog-line speaker-yusuf">
+      <span class="speaker-badge">يُوسُف</span>
+      <div class="dialog-text">
+        <span class="w2">نَعَمْ</span>، <span class="w1">شَاهَدْتُ</span> <span class="w3">وَكُنْتُ</span> <span class="w4">مُتَأَسِّفًا</span> <span class="w5">جِدًّا</span>. <span class="w6">لَقَدْ</span> <span class="w7">ضَرَبَتِ</span> <span class="w8">الْفَيَضَانَاتُ</span> <span class="w9">وَخَاصَّةً</span> <span class="w10">مَدِينَةَ</span> <span class="w11">رِيزَةَ</span>، <span class="w12">فَأَصْبَحَتْ</span> <span class="w1">خَسَائِرُ</span> <span class="w2">كَثِيرَةٌ</span>.
+      </div>
+    </div>
+
+    <div class="dialog-line speaker-ahmad">
+      <span class="speaker-badge">أَحْمَد</span>
+      <div class="dialog-text">
+        <span class="w3">اِنْتَقَلَتْ</span> <span class="w4">مُنَظَّمَةُ</span> <span class="w5">الْهِلَالِ</span> <span class="w6">الْأَحْمَرِ</span> <span class="w7">فَوْرًا</span> <span class="w8">إِلَيْهَا</span> <span class="w9">لِمُسَاعَدَةِ</span> <span class="w10">الْمَنْكُوبِينَ</span>.
+      </div>
+    </div>
+
+    <div class="dialog-line speaker-yusuf">
+      <span class="speaker-badge">يُوسُف</span>
+      <div class="dialog-text">
+        <span class="w1">فِي</span> <span class="w2">مِثْلِ</span> <span class="w3">هَذِهِ</span> <span class="w4">الْحَالَاتِ</span> <span class="w5">مُسَاعَدَةُ</span> <span class="w6">الْمُحْتَاجِينَ</span> <span class="w7">وَاجِبَةٌ</span> <span class="w8">عَلَى</span> <span class="w9">الْجَمِيعِ</span>.
+      </div>
+    </div>
+
+    <div class="dialog-line speaker-ahmad">
+      <span class="speaker-badge">أَحْمَد</span>
+      <div class="dialog-text">
+        <span class="w4">هَذَا</span> <span class="w5">صَحِيحٌ</span>، <span class="w6">فِي</span> <span class="w7">هَذِهِ</span> <span class="w8">الْحَالَاتِ</span> <span class="w9">أَيْضًا</span> <span class="w10">يَكُونُ</span> <span class="w11">الصَّبْرُ</span> <span class="w12">مُهِمًّا</span> <span class="w1">لِأَنَّ</span> <span class="w2">الصَّبْرَ</span> <span class="w3">يَجْعَلُ</span> <span class="w4">الْإِنْسَانَ</span> <span class="w5">رُوحَهُ</span> <span class="w6">قَوِيَّةً</span>.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== SENTENCE BY SENTENCE ===== -->
+  <div class="section-title">الْجُمَلُ وَالتَّرْجَمَةُ · Cümle Cümle</div>
+
+  <!-- GLOBAL WORD TRANSLATION TOGGLE -->
+  <div style="text-align:center;margin-bottom:28px;">
+    <button class="word-tr-global-btn" id="globalWordTrBtn" onclick="toggleAllWordTr()">
+      <span id="globalWordTrIcon">👁️</span>
+      <span id="globalWordTrText">إخفاء ترجمة الكلمات كلها · Tüm Çevirileri Gizle</span>
+    </button>
+    <div id="globalWordTrHint" style="
+      font-family:'Lato',sans-serif;
+      font-size:11px;
+      color:#bbb;
+      margin-top:8px;
+      letter-spacing:0.5px;
+    ">اضغط لإخفاء الترجمة واختبر نفسك! · Gizle ve kendini sına! — مرر على الكلمة لرؤيتها</div>
+  </div>
+
+  <!-- SENTENCE 1 -->
+  <div class="sentence-card card-ahmad">
+    <span class="card-speaker">أَحْمَد — Ahmed</span>
+    <div class="arabic-sentence">
+      <span class="pair-c1" style="color:#c0392b">هَلْ</span> <span style="color:#2980b9">شَاهَدْتَ</span> <span style="color:#27ae60">أَمْسِ</span> <span style="color:#8e44ad">كَارِثَةَ</span> <span style="color:#e67e22">الْفَيَضَانَاتِ</span> <span style="color:#16a085">عَلَى</span> <span style="color:#d35400">شَاشَةِ</span> <span style="color:#2c3e50">التِّلِفَازِ</span>؟
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg1')" id="wg1-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg1">
+      <div class="word-pair pair-c1"><span class="word-ar">هَلْ</span><span class="word-tr">mi? (soru)</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">شَاهَدْتَ</span><span class="word-tr">izledin mi?</span></div>
+      <div class="word-pair pair-c3"><span class="word-ar">أَمْسِ</span><span class="word-tr">dün</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">كَارِثَةَ</span><span class="word-tr">felaketini</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">الْفَيَضَانَاتِ</span><span class="word-tr">sel(lerin)</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">عَلَى</span><span class="word-tr">üzerinde / -da</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">شَاشَةِ</span><span class="word-tr">ekranında</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">التِّلِفَازِ</span><span class="word-tr">televizyon</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Dün televizyon ekranında sel felaketini izledin mi?
+    </div>
+  </div>
+
+  <!-- SENTENCE 2 -->
+  <div class="sentence-card card-yusuf">
+    <span class="card-speaker">يُوسُف — Yusuf</span>
+    <div class="arabic-sentence">
+      <span style="color:#2980b9">نَعَمْ</span>، <span style="color:#c0392b">شَاهَدْتُ</span> <span style="color:#27ae60">وَكُنْتُ</span> <span style="color:#8e44ad">مُتَأَسِّفًا</span> <span style="color:#e67e22">جِدًّا</span>.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg2')" id="wg2-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg2">
+      <div class="word-pair pair-c2"><span class="word-ar">نَعَمْ</span><span class="word-tr">evet</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">شَاهَدْتُ</span><span class="word-tr">izledim</span></div>
+      <div class="word-pair pair-c3"><span class="word-ar">وَكُنْتُ</span><span class="word-tr">ve idim / ve çok</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">مُتَأَسِّفًا</span><span class="word-tr">üzgün / üzülmüş</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">جِدًّا</span><span class="word-tr">çok (fazla)</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Evet, izledim ve çok üzüldüm.
+    </div>
+  </div>
+
+  <!-- SENTENCE 3 -->
+  <div class="sentence-card card-yusuf">
+    <span class="card-speaker">يُوسُف — Yusuf (devam)</span>
+    <div class="arabic-sentence">
+      <span style="color:#16a085">لَقَدْ</span> <span style="color:#d35400">ضَرَبَتِ</span> <span style="color:#2c3e50">الْفَيَضَانَاتُ</span> <span style="color:#c0392b">وَخَاصَّةً</span> <span style="color:#2980b9">مَدِينَةَ</span> <span style="color:#27ae60">رِيزَةَ</span>، <span style="color:#8e44ad">فَأَصْبَحَتْ</span> <span style="color:#e67e22">خَسَائِرُ</span> <span style="color:#16a085">كَثِيرَةٌ</span>.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg3')" id="wg3-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg3">
+      <div class="word-pair pair-c6"><span class="word-ar">لَقَدْ</span><span class="word-tr">gerçekten / kesinlikle</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">ضَرَبَتِ</span><span class="word-tr">vurdu / çarptı</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">الْفَيَضَانَاتُ</span><span class="word-tr">seller / taşkınlar</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">وَخَاصَّةً</span><span class="word-tr">özellikle</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">مَدِينَةَ</span><span class="word-tr">şehri</span></div>
+      <div class="word-pair pair-c3"><span class="word-ar">رِيزَةَ</span><span class="word-tr">Rize (şehir adı)</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">فَأَصْبَحَتْ</span><span class="word-tr">dolayısıyla oldu</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">خَسَائِرُ</span><span class="word-tr">kayıplar / zararlar</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">كَثِيرَةٌ</span><span class="word-tr">çok / fazla</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Seller özellikle Rize şehrini vurdu ve kayıplar çok fazla oldu.
+    </div>
+  </div>
+
+  <!-- SENTENCE 4 -->
+  <div class="sentence-card card-ahmad">
+    <span class="card-speaker">أَحْمَد — Ahmed</span>
+    <div class="arabic-sentence">
+      <span style="color:#27ae60">اِنْتَقَلَتْ</span> <span style="color:#8e44ad">مُنَظَّمَةُ</span> <span style="color:#e67e22">الْهِلَالِ</span> <span style="color:#c0392b">الْأَحْمَرِ</span> <span style="color:#2980b9">فَوْرًا</span> <span style="color:#16a085">إِلَيْهَا</span> <span style="color:#d35400">لِمُسَاعَدَةِ</span> <span style="color:#2c3e50">الْمَنْكُوبِينَ</span>.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg4')" id="wg4-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg4">
+      <div class="word-pair pair-c3"><span class="word-ar">اِنْتَقَلَتْ</span><span class="word-tr">geçti / hareket etti</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">مُنَظَّمَةُ</span><span class="word-tr">örgütü / teşkilatı</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">الْهِلَالِ</span><span class="word-tr">Hilalin</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">الْأَحْمَرِ</span><span class="word-tr">Kırmızı</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">فَوْرًا</span><span class="word-tr">hemen / derhal</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">إِلَيْهَا</span><span class="word-tr">oraya / ona doğru</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">لِمُسَاعَدَةِ</span><span class="word-tr">yardım etmek için</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">الْمَنْكُوبِينَ</span><span class="word-tr">felaketzedelere</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Kızılay örgütü felaketzedelere yardım etmek için hemen oraya hareket etti.
+    </div>
+  </div>
+
+  <!-- SENTENCE 5 -->
+  <div class="sentence-card card-yusuf">
+    <span class="card-speaker">يُوسُف — Yusuf</span>
+    <div class="arabic-sentence">
+      <span style="color:#c0392b">فِي</span> <span style="color:#2980b9">مِثْلِ</span> <span style="color:#27ae60">هَذِهِ</span> <span style="color:#8e44ad">الْحَالَاتِ</span> <span style="color:#e67e22">مُسَاعَدَةُ</span> <span style="color:#16a085">الْمُحْتَاجِينَ</span> <span style="color:#d35400">وَاجِبَةٌ</span> <span style="color:#2c3e50">عَلَى</span> <span style="color:#c0392b">الْجَمِيعِ</span>.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg5')" id="wg5-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg5">
+      <div class="word-pair pair-c1"><span class="word-ar">فِي</span><span class="word-tr">içinde / -da</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">مِثْلِ</span><span class="word-tr">gibi / benzer</span></div>
+      <div class="word-pair pair-c3"><span class="word-ar">هَذِهِ</span><span class="word-tr">bu (dişil)</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">الْحَالَاتِ</span><span class="word-tr">durumlar / haller</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">مُسَاعَدَةُ</span><span class="word-tr">yardım etmek</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">الْمُحْتَاجِينَ</span><span class="word-tr">muhtaçlara</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">وَاجِبَةٌ</span><span class="word-tr">zorunlu / farz</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">عَلَى</span><span class="word-tr">üzerine / -a</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">الْجَمِيعِ</span><span class="word-tr">herkes</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Bu gibi durumlarda muhtaçlara yardım etmek herkese zorunludur.
+    </div>
+  </div>
+
+  <!-- SENTENCE 6 -->
+  <div class="sentence-card card-ahmad">
+    <span class="card-speaker">أَحْمَد — Ahmed</span>
+    <div class="arabic-sentence">
+      <span style="color:#8e44ad">هَذَا</span> <span style="color:#e67e22">صَحِيحٌ</span>، <span style="color:#16a085">فِي</span> <span style="color:#d35400">هَذِهِ</span> <span style="color:#2c3e50">الْحَالَاتِ</span> <span style="color:#c0392b">أَيْضًا</span> <span style="color:#2980b9">يَكُونُ</span> <span style="color:#27ae60">الصَّبْرُ</span> <span style="color:#8e44ad">مُهِمًّا</span> <span style="color:#e67e22">لِأَنَّ</span> <span style="color:#16a085">الصَّبْرَ</span> <span style="color:#d35400">يَجْعَلُ</span> <span style="color:#2c3e50">الْإِنْسَانَ</span> <span style="color:#c0392b">رُوحَهُ</span> <span style="color:#2980b9">قَوِيَّةً</span>.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="word-table-title" style="margin-bottom:0;">KELİME KELİME · كلمة بكلمة</div>
+      <button class="word-tr-single-btn" onclick="toggleSingleWordTr(this, 'wg6')" id="wg6-btn">
+        <span class="wtr-icon">👁️</span> إخفاء · Gizle
+      </button>
+    </div>
+    <div class="words-grid" id="wg6">
+      <div class="word-pair pair-c4"><span class="word-ar">هَذَا</span><span class="word-tr">bu (erkil)</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">صَحِيحٌ</span><span class="word-tr">doğru / haklı</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">فِي</span><span class="word-tr">-da / içinde</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">هَذِهِ</span><span class="word-tr">bu (dişil)</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">الْحَالَاتِ</span><span class="word-tr">durumlarda</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">أَيْضًا</span><span class="word-tr">aynı zamanda</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">يَكُونُ</span><span class="word-tr">olur / olmak</span></div>
+      <div class="word-pair pair-c3"><span class="word-ar">الصَّبْرُ</span><span class="word-tr">sabır</span></div>
+      <div class="word-pair pair-c4"><span class="word-ar">مُهِمًّا</span><span class="word-tr">önemli</span></div>
+      <div class="word-pair pair-c5"><span class="word-ar">لِأَنَّ</span><span class="word-tr">çünkü</span></div>
+      <div class="word-pair pair-c6"><span class="word-ar">الصَّبْرَ</span><span class="word-tr">sabır (yüklem)</span></div>
+      <div class="word-pair pair-c7"><span class="word-ar">يَجْعَلُ</span><span class="word-tr">yapar / kılar</span></div>
+      <div class="word-pair pair-c8"><span class="word-ar">الْإِنْسَانَ</span><span class="word-tr">insanı</span></div>
+      <div class="word-pair pair-c1"><span class="word-ar">رُوحَهُ</span><span class="word-tr">ruhunu</span></div>
+      <div class="word-pair pair-c2"><span class="word-ar">قَوِيَّةً</span><span class="word-tr">güçlü</span></div>
+    </div>
+    <button class="translation-toggle-btn" onclick="toggleTr(this)">
+      <span class="icon">▼</span> Türkçe Çeviri
+    </button>
+    <div class="translation-box">
+      <div class="translation-label">🇹🇷 Türkçe</div>
+      Bu doğru; bu gibi durumlarda sabır da önemlidir, çünkü sabır insanın ruhunu güçlü kılar.
+    </div>
+  </div>
+
+
+  <!-- ===== Q&A ===== -->
+  <div class="qa-section">
+    <div class="section-title">الْأَسْئِلَةُ وَالْأَجْوِبَةُ · Sorular ve Cevaplar</div>
+
+    <!-- Q1 -->
+    <div class="question-card">
+      <div class="question-number">١</div>
+      <div class="question-ar">أَيَّ مَكَانٍ ضَرَبَتْهُ كَارِثَةُ الْفَيَضَانَاتِ؟</div>
+      <div class="qa-buttons">
+        <button class="qa-btn tr-btn" onclick="toggleQA(this,'tr')"><span>▼</span> Türkçe Soru</button>
+        <button class="qa-btn ans-btn" onclick="toggleQA(this,'ans')"><span>▼</span> Cevap / الجواب</button>
+      </div>
+      <div class="qa-box qa-tr-box" data-type="tr">
+        <div class="box-label">🇹🇷 Türkçe Soru</div>
+        Sel felaketi hangi yeri vurdu?
+      </div>
+      <div class="qa-box qa-ans-box" data-type="ans">
+        <div class="box-label">✅ الجواب — Cevap</div>
+        <div class="qa-ans-ar">مَدِينَةَ رِيزَةَ.</div>
+        <div class="qa-ans-tr">🇹🇷 Rize şehrini.</div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card">
+      <div class="question-number">٢</div>
+      <div class="question-ar">مَنِ الَّذِي اِنْتَقَلَ فَوْرًا إِلَى مِنْطَقَةِ الْكَارِثَةِ؟</div>
+      <div class="qa-buttons">
+        <button class="qa-btn tr-btn" onclick="toggleQA(this,'tr')"><span>▼</span> Türkçe Soru</button>
+        <button class="qa-btn ans-btn" onclick="toggleQA(this,'ans')"><span>▼</span> Cevap / الجواب</button>
+      </div>
+      <div class="qa-box qa-tr-box" data-type="tr">
+        <div class="box-label">🇹🇷 Türkçe Soru</div>
+        Felaket bölgesine hemen kim geçti / hareket etti?
+      </div>
+      <div class="qa-box qa-ans-box" data-type="ans">
+        <div class="box-label">✅ الجواب — Cevap</div>
+        <div class="qa-ans-ar">مُنَظَّمَةُ الْهِلَالِ الْأَحْمَرِ.</div>
+        <div class="qa-ans-tr">🇹🇷 Kızılay örgütü.</div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card">
+      <div class="question-number">٣</div>
+      <div class="question-ar">هَلْ مُسَاعَدَةُ الْمُحْتَاجِينَ وَاجِبَةٌ عَلَى الْجَمِيعِ؟</div>
+      <div class="qa-buttons">
+        <button class="qa-btn tr-btn" onclick="toggleQA(this,'tr')"><span>▼</span> Türkçe Soru</button>
+        <button class="qa-btn ans-btn" onclick="toggleQA(this,'ans')"><span>▼</span> Cevap / الجواب</button>
+      </div>
+      <div class="qa-box qa-tr-box" data-type="tr">
+        <div class="box-label">🇹🇷 Türkçe Soru</div>
+        Muhtaçlara yardım etmek herkese zorunlu mudur?
+      </div>
+      <div class="qa-box qa-ans-box" data-type="ans">
+        <div class="box-label">✅ الجواب — Cevap</div>
+        <div class="qa-ans-ar">نَعَمْ، وَاجِبَةٌ عَلَى الْجَمِيعِ.</div>
+        <div class="qa-ans-tr">🇹🇷 Evet, herkese zorunludur.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===== GAMES SECTION ===== -->
+<div class="container" id="games-section">
+  <div class="section-title" style="margin-top:10px;">🎮 الْأَلْعَابُ اللُّغَوِيَّةُ · Dil Oyunları</div>
+
+  <!-- GAME TABS -->
+  <div class="game-tabs">
+    <button class="game-tab active" onclick="showGame('flip')">🃏 بطاقات الذاكرة<br><small>Hafıza Kartları</small></button>
+    <button class="game-tab" onclick="showGame('match')">🔗 وصل الكلمات<br><small>Kelime Eşleştirme</small></button>
+    <button class="game-tab" onclick="showGame('fill')">✍️ أكمل الجملة<br><small>Boşluk Doldur</small></button>
+  </div>
+
+  <!-- ====== GAME 1: FLASHCARDS ====== -->
+  <div class="game-panel" id="game-flip">
+    <div class="game-header">
+      <h3>🃏 بطاقات الذاكرة — Hafıza Kartları</h3>
+      <p>اضغط على البطاقة لرؤية الترجمة · Çeviriyi görmek için karta tıkla</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;direction:ltr;flex-wrap:wrap;gap:8px;">
+      <span class="score-badge" id="flip-round-badge">جولة ١ · Tur 1</span>
+      <span style="font-family:'Lato',sans-serif;font-size:12px;color:#aaa;" id="flip-known-count">✅ ٠ أتقنتها</span>
+    </div>
+    <div class="flip-progress">
+      <span id="flip-counter">١ / ١٥</span>
+      <div class="flip-bar"><div class="flip-bar-fill" id="flip-bar-fill"></div></div>
+    </div>
+    <div class="flip-scene">
+      <div class="flip-card" id="flip-card" onclick="flipCard()">
+        <div class="flip-front" id="flip-front"></div>
+        <div class="flip-back" id="flip-back"></div>
+      </div>
+    </div>
+    <div class="flip-controls">
+      <button class="game-btn secondary" onclick="prevFlip()">◀ السابق</button>
+      <button class="game-btn primary" onclick="flipCard()">اقلب ◆ Çevir</button>
+      <button class="game-btn secondary" onclick="nextFlip()">التالي ▶</button>
+    </div>
+    <div class="flip-controls" style="margin-top:10px;">
+      <button class="game-btn secondary" onclick="markKnown()" style="color:#27ae60;border-color:#27ae60;">✅ أتقنتها — Biliyorum</button>
+      <button class="game-btn secondary" onclick="shuffleFlip()">🔀 خلط — Karıştır</button>
+    </div>
+    <div class="flip-hint" id="flip-result"></div>
+  </div>
+
+  <!-- ====== GAME 2: MATCHING ====== -->
+  <div class="game-panel hidden" id="game-match">
+    <div class="game-header">
+      <h3>🔗 وصل الكلمات — Kelime Eşleştirme</h3>
+      <p>اختر كلمة عربية ثم ترجمتها التركية · Arapça kelimeyi seç, sonra Türkçe karşılığını</p>
+    </div>
+    <div id="match-score-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;direction:ltr;">
+      <span class="score-badge" id="match-round-badge">جولة ١ · Tur 1</span>
+      <span class="score-badge" id="match-score">✅ 0 / 6</span>
+    </div>
+    <div class="match-grid" id="match-grid"></div>
+    <div class="match-feedback" id="match-feedback"></div>
+    <button class="game-btn secondary" onclick="matchRound++;startMatchRound()" style="margin:16px auto;display:block;">🔀 جولة جديدة — Yeni Tur</button>
+  </div>
+
+  <!-- ====== GAME 3: FILL IN THE BLANK ====== -->
+  <div class="game-panel hidden" id="game-fill">
+    <div class="game-header">
+      <h3>✍️ أكمل الجملة — Boşluk Doldur</h3>
+      <p>اختر الكلمة الصحيحة لإكمال الجملة · Doğru kelimeyi seç</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;direction:ltr;flex-wrap:wrap;gap:8px;">
+      <span class="score-badge" id="fill-round-badge">جولة ١ · Tur 1</span>
+      <span class="score-badge" id="fill-score">١ / ٥</span>
+    </div>
+    <div id="fill-container"></div>
+    <div id="fill-feedback" class="fill-feedback"></div>
+  </div>
+
+</div>
+
+<style>
+/* ===== GAME STYLES ===== */
+.game-tabs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.game-tab {
+  padding: 14px 24px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+  line-height: 1.5;
+  color: var(--subtext);
+  min-width: 150px;
+}
+
+.game-tab small {
+  display: block;
+  font-family: 'Lato', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.game-tab:hover, .game-tab.active {
+  border-color: var(--accent2);
+  background: linear-gradient(135deg, #f0f7ff, #eef5ff);
+  color: var(--accent2);
+  box-shadow: 0 4px 16px rgba(41,128,185,0.15);
+  transform: translateY(-2px);
+}
+
+.game-tab.active small { color: var(--accent2); }
+
+.game-panel {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  border: 1px solid var(--border);
+  margin-bottom: 40px;
+  animation: fadeUp 0.4s ease;
+}
+
+.game-panel.hidden { display: none; }
+
+.game-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.game-header h3 {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.game-header p {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: var(--subtext);
+}
+
+/* --- FLIP CARD --- */
+.flip-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  direction: ltr;
+}
+
+#flip-counter {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent2);
+  white-space: nowrap;
+}
+
+.flip-bar {
+  flex: 1;
+  height: 6px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.flip-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  width: 10%;
+}
+
+.flip-scene {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.flip-card {
+  width: 320px;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.flip-card.flipped { transform: rotateY(180deg); }
+
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 20px;
+  text-align: center;
+}
+
+.flip-front {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: white;
+  box-shadow: 0 8px 32px rgba(15,52,96,0.3);
+}
+
+.flip-back {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+  color: white;
+  transform: rotateY(180deg);
+  box-shadow: 0 8px 32px rgba(39,174,96,0.3);
+}
+
+.flip-front .word-ar-big {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.flip-front .word-hint {
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  opacity: 0.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.flip-back .word-tr-big {
+  font-family: 'Lato', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.flip-back .word-ar-small {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+.flip-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  direction: ltr;
+  flex-wrap: wrap;
+}
+
+.game-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.game-btn.primary {
+  background: linear-gradient(135deg, var(--accent2), #1a6fa0);
+  color: white;
+  box-shadow: 0 4px 14px rgba(41,128,185,0.3);
+}
+
+.game-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(41,128,185,0.4); }
+
+.game-btn.secondary {
+  background: #f5f5f5;
+  color: var(--subtext);
+  border: 1.5px solid var(--border);
+}
+
+.game-btn.secondary:hover { background: #ebebeb; }
+
+.flip-hint {
+  text-align: center;
+  margin-top: 16px;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: var(--subtext);
+  min-height: 20px;
+}
+
+/* --- MATCHING GAME --- */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+
+.match-btn {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fafafa;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  font-weight: 600;
+  text-align: center;
+}
+
+.match-btn.arabic { font-family: 'Noto Naskh Arabic', serif; font-size: 20px; }
+.match-btn.turkish { font-family: 'Lato', sans-serif; font-size: 13px; color: #444; }
+
+.match-btn:hover { border-color: var(--accent2); background: rgba(41,128,185,0.05); }
+.match-btn.selected { border-color: var(--accent5); background: rgba(230,126,34,0.08); color: var(--accent7); transform: scale(1.03); }
+.match-btn.correct { border-color: var(--accent3); background: rgba(39,174,96,0.1); color: var(--accent3); pointer-events: none; }
+.match-btn.wrong { border-color: var(--accent1); background: rgba(192,57,43,0.08); animation: shake 0.35s; }
+
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)}
+}
+
+.match-feedback {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  min-height: 28px;
+  font-weight: 700;
+}
+
+.score-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f0f7ff, #eef5ff);
+  border: 1.5px solid #c8e0ff;
+  color: var(--accent2);
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* --- FILL IN THE BLANK --- */
+.fill-question-card {
+  background: #f8f9ff;
+  border: 2px solid #dde8ff;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+}
+
+.fill-sentence {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 24px;
+  text-align: center;
+  line-height: 2;
+  margin-bottom: 20px;
+  direction: rtl;
+  color: var(--text);
+}
+
+.fill-blank {
+  display: inline-block;
+  border-bottom: 3px solid var(--accent2);
+  min-width: 80px;
+  text-align: center;
+  color: var(--accent2);
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.fill-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  direction: rtl;
+}
+
+.fill-option {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 20px;
+  padding: 10px 22px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+}
+
+.fill-option:hover { border-color: var(--accent2); background: rgba(41,128,185,0.05); transform: translateY(-2px); }
+.fill-option.correct { border-color: var(--accent3); background: rgba(39,174,96,0.1); color: var(--accent3); pointer-events:none; }
+.fill-option.wrong { border-color: var(--accent1); background: rgba(192,57,43,0.08); color: var(--accent1); animation: shake 0.35s; }
+.fill-option.disabled { pointer-events: none; opacity: 0.4; }
+
+.fill-feedback {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 28px;
+  padding: 8px;
+}
+
+.fill-tr-hint {
+  font-family: 'Lato', sans-serif;
+  font-size: 12px;
+  color: var(--subtext);
+  text-align: center;
+  margin-bottom: 14px;
+  font-style: italic;
+  direction: ltr;
+}
+</style>
+
+<footer>درس اللغة العربية · Arapça Dersi · Arabic Lesson</footer>
+
+<script>
+function toggleTr(btn) {
+  btn.classList.toggle('open');
+  const box = btn.nextElementSibling;
+  box.classList.toggle('visible');
+}
+
+function toggleSingleWordTr(btn, gridId) {
+  const grid = document.getElementById(gridId);
+  const isHidden = grid.classList.toggle('word-tr-hidden');
+  const icon = btn.querySelector('.wtr-icon');
+  if (isHidden) {
+    icon.textContent = '🙈';
+    btn.innerHTML = `<span class="wtr-icon">🙈</span> إظهار · Göster`;
+    btn.classList.add('hiding');
+  } else {
+    btn.innerHTML = `<span class="wtr-icon">👁️</span> إخفاء · Gizle`;
+    btn.classList.remove('hiding');
+  }
+}
+
+// ============================
+// GLOBAL WORD TRANSLATION TOGGLE
+// ============================
+let wordTrVisible = true;
+
+function toggleAllWordTr() {
+  wordTrVisible = !wordTrVisible;
+  const btn = document.getElementById('globalWordTrBtn');
+  const icon = document.getElementById('globalWordTrIcon');
+  const text = document.getElementById('globalWordTrText');
+  const hint = document.getElementById('globalWordTrHint');
+
+  // Apply/remove hidden class on every words-grid
+  document.querySelectorAll('.words-grid').forEach(grid => {
+    grid.classList.toggle('word-tr-hidden', !wordTrVisible);
+  });
+
+  // Sync all individual buttons
+  document.querySelectorAll('.word-tr-single-btn').forEach(b => {
+    if (!wordTrVisible) {
+      b.innerHTML = `<span class="wtr-icon">🙈</span> إظهار · Göster`;
+      b.classList.add('hiding');
+    } else {
+      b.innerHTML = `<span class="wtr-icon">👁️</span> إخفاء · Gizle`;
+      b.classList.remove('hiding');
+    }
+  });
+
+  if (wordTrVisible) {
+    btn.classList.remove('hidden-mode');
+    icon.textContent = '👁️';
+    text.textContent = 'إخفاء ترجمة الكلمات كلها · Tüm Çevirileri Gizle';
+    hint.textContent = 'اضغط لإخفاء الترجمة واختبر نفسك! · Gizle ve kendini sına! — مرر على الكلمة لرؤيتها';
+  } else {
+    btn.classList.add('hidden-mode');
+    icon.textContent = '🙈';
+    text.textContent = 'إظهار ترجمة الكلمات كلها · Tüm Çevirileri Göster';
+    hint.textContent = '💡 مرر الماوس فوق الكلمة لرؤية ترجمتها · Kelimeye fareyle gel';
+  }
+}
+
+function toggleQA(btn, type) {
+  const card = btn.closest('.question-card');
+  const box = card.querySelector(`.qa-box[data-type="${type}"]`);
+  const isOpen = box.classList.contains('visible');
+  box.classList.toggle('visible');
+  if (type === 'tr') {
+    btn.classList.toggle('tr-open', !isOpen);
+  } else {
+    btn.classList.toggle('open', !isOpen);
+  }
+}
+
+// ============================
+// UTILITIES
+// ============================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function toArabicNum(n) {
+  return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+// ============================
+// GAME TABS
+// ============================
+function showGame(id) {
+  document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('game-' + id).classList.remove('hidden');
+  event.currentTarget.classList.add('active');
+  if (id === 'match') startMatchRound();
+  if (id === 'fill') initFill();
+}
+
+// ============================
+// GAME 1: FLASHCARDS — infinite shuffled rounds
+// ============================
+const allFlashcards = [
+  { ar: 'كَارِثَةٌ', tr: 'felaket' },
+  { ar: 'الْفَيَضَانَاتُ', tr: 'seller / taşkınlar' },
+  { ar: 'شَاهَدَ', tr: 'izlemek / görmek' },
+  { ar: 'مُتَأَسِّفٌ', tr: 'üzgün' },
+  { ar: 'اِنْتَقَلَ', tr: 'hareket etmek / geçmek' },
+  { ar: 'الْهِلَالُ الْأَحْمَرُ', tr: 'Kızılay' },
+  { ar: 'الْمَنْكُوبِينَ', tr: 'felaketzedeler' },
+  { ar: 'وَاجِبٌ', tr: 'zorunlu / farz' },
+  { ar: 'الصَّبْرُ', tr: 'sabır' },
+  { ar: 'خَسَائِرُ', tr: 'kayıplar / zararlar' },
+  { ar: 'مَدِينَةٌ', tr: 'şehir' },
+  { ar: 'أَمْسِ', tr: 'dün' },
+  { ar: 'فَوْرًا', tr: 'hemen / derhal' },
+  { ar: 'الْجَمِيعُ', tr: 'herkes' },
+  { ar: 'جِدًّا', tr: 'çok / fazla' }
+];
+
+let flipDeck = [];
+let flipIndex = 0;
+let isFlipped = false;
+let flipRound = 1;
+let flipKnown = 0;
+
+function startFlipRound() {
+  flipDeck = shuffle(allFlashcards);
+  flipIndex = 0;
+  isFlipped = false;
+  flipKnown = 0;
+  document.getElementById('flip-card').classList.remove('flipped');
+  document.getElementById('flip-round-badge').textContent = `جولة ${toArabicNum(flipRound)} · Tur ${flipRound}`;
+  renderFlip();
+}
+
+function renderFlip() {
+  const card = flipDeck[flipIndex];
+  document.getElementById('flip-front').innerHTML = `
+    <div class="word-ar-big">${card.ar}</div>
+    <div class="word-hint">اضغط للكشف · Çevirmek için tıkla</div>`;
+  document.getElementById('flip-back').innerHTML = `
+    <div class="word-tr-big">${card.tr}</div>
+    <div class="word-ar-small">${card.ar}</div>`;
+  const pct = Math.round(((flipIndex + 1) / flipDeck.length) * 100);
+  document.getElementById('flip-bar-fill').style.width = pct + '%';
+  document.getElementById('flip-counter').textContent =
+    `${toArabicNum(flipIndex + 1)} / ${toArabicNum(flipDeck.length)}`;
+  document.getElementById('flip-result').textContent = '';
+  document.getElementById('flip-known-count').textContent =
+    `✅ ${toArabicNum(flipKnown)} أتقنتها · öğrenildi`;
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flip-card').classList.toggle('flipped', isFlipped);
+}
+
+function markKnown() {
+  flipKnown++;
+  nextFlip();
+}
+
+function nextFlip() {
+  if (flipIndex < flipDeck.length - 1) {
+    flipIndex++;
+  } else {
+    // end of round — show summary then auto-start new round
+    flipRound++;
+    const summary = `🎉 جولة ${toArabicNum(flipRound - 1)} انتهت! أتقنت ${toArabicNum(flipKnown)} من ${toArabicNum(flipDeck.length)} — جولة جديدة تبدأ الآن...`;
+    document.getElementById('flip-result').textContent = summary;
+    setTimeout(() => startFlipRound(), 2200);
+    return;
+  }
+  isFlipped = false;
+  document.getElementById('flip-card').classList.remove('flipped');
+  renderFlip();
+}
+
+function prevFlip() {
+  if (flipIndex > 0) flipIndex--;
+  isFlipped = false;
+  document.getElementById('flip-card').classList.remove('flipped');
+  renderFlip();
+}
+
+function shuffleFlip() {
+  flipDeck = shuffle(allFlashcards);
+  flipIndex = 0;
+  flipKnown = 0;
+  isFlipped = false;
+  document.getElementById('flip-card').classList.remove('flipped');
+  document.getElementById('flip-result').textContent = '🔀 تم الخلط! Karıştırıldı!';
+  renderFlip();
+}
+
+startFlipRound();
+
+// ============================
+// GAME 2: MATCHING — infinite rounds, 6 random pairs each round
+// ============================
+const allMatchPairs = [
+  { ar: 'كَارِثَةٌ', tr: 'felaket' },
+  { ar: 'الصَّبْرُ', tr: 'sabır' },
+  { ar: 'وَاجِبٌ', tr: 'zorunlu' },
+  { ar: 'فَوْرًا', tr: 'hemen' },
+  { ar: 'خَسَائِرُ', tr: 'kayıplar' },
+  { ar: 'مُتَأَسِّفٌ', tr: 'üzgün' },
+  { ar: 'الْجَمِيعُ', tr: 'herkes' },
+  { ar: 'اِنْتَقَلَ', tr: 'hareket etti' },
+  { ar: 'أَمْسِ', tr: 'dün' },
+  { ar: 'مَدِينَةٌ', tr: 'şehir' },
+  { ar: 'جِدًّا', tr: 'çok' },
+  { ar: 'الصَّبْرُ', tr: 'sabır' },
+  { ar: 'شَاهَدَ', tr: 'izledi' },
+  { ar: 'مُهِمٌّ', tr: 'önemli' },
+  { ar: 'قَوِيٌّ', tr: 'güçlü' },
+];
+
+let matchSelected = null;
+let matchScore = 0;
+let matchRound = 1;
+let matchRoundPairs = [];
+let matchErrors = 0;
+
+function startMatchRound() {
+  matchSelected = null;
+  matchScore = 0;
+  matchErrors = 0;
+  matchRoundPairs = shuffle(allMatchPairs).slice(0, 6);
+  document.getElementById('match-score').textContent = `✅ 0 / 6`;
+  document.getElementById('match-feedback').textContent = '';
+  document.getElementById('match-round-badge').textContent = `جولة ${toArabicNum(matchRound)} · Tur ${matchRound}`;
+
+  const grid = document.getElementById('match-grid');
+  grid.innerHTML = '';
+
+  const arItems = matchRoundPairs.map(p => ({ text: p.ar, key: p.ar, type: 'ar' }));
+  const trItems = matchRoundPairs.map(p => ({ text: p.tr, key: p.ar, type: 'tr' }));
+  shuffle([...arItems, ...trItems]).forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'match-btn ' + (item.type === 'ar' ? 'arabic' : 'turkish');
+    btn.textContent = item.text;
+    btn.dataset.key = item.key;
+    btn.dataset.type = item.type;
+    btn.onclick = () => handleMatch(btn);
+    grid.appendChild(btn);
+  });
+}
+
+function handleMatch(btn) {
+  if (btn.classList.contains('correct') || btn.classList.contains('selected')) return;
+
+  if (!matchSelected) {
+    matchSelected = btn;
+    btn.classList.add('selected');
+    return;
+  }
+
+  const prev = matchSelected;
+  matchSelected = null;
+
+  if (prev.dataset.type === btn.dataset.type) {
+    prev.classList.remove('selected');
+    btn.classList.add('selected');
+    matchSelected = btn;
+    return;
+  }
+
+  prev.classList.remove('selected');
+
+  if (prev.dataset.key === btn.dataset.key) {
+    prev.classList.add('correct');
+    btn.classList.add('correct');
+    matchScore++;
+    document.getElementById('match-score').textContent = `✅ ${matchScore} / 6`;
+    if (matchScore === matchRoundPairs.length) {
+      const stars = matchErrors === 0 ? '⭐⭐⭐' : matchErrors <= 2 ? '⭐⭐' : '⭐';
+      document.getElementById('match-feedback').innerHTML =
+        `<span style="color:#27ae60;font-size:17px;">${stars} ممتاز! جولة جديدة تبدأ الآن... Yeni tur başlıyor!</span>`;
+      matchRound++;
+      setTimeout(() => startMatchRound(), 2000);
+    } else {
+      document.getElementById('match-feedback').innerHTML =
+        '<span style="color:#27ae60">✓ صحيح! Doğru!</span>';
+    }
+  } else {
+    matchErrors++;
+    btn.classList.add('wrong');
+    prev.classList.add('wrong');
+    document.getElementById('match-feedback').innerHTML =
+      '<span style="color:#c0392b">✗ حاول مرة أخرى — Tekrar dene</span>';
+    setTimeout(() => {
+      btn.classList.remove('wrong');
+      prev.classList.remove('wrong');
+      document.getElementById('match-feedback').textContent = '';
+    }, 900);
+  }
+}
+
+// ============================
+// GAME 3: FILL IN THE BLANK — infinite shuffled rounds
+// ============================
+const allFillQuestions = [
+  {
+    sentence: 'هَلْ شَاهَدْتَ أَمْسِ _____ الْفَيَضَانَاتِ؟',
+    hint: 'Dün sel _____ izledin mi?',
+    answer: 'كَارِثَةَ',
+    options: ['كَارِثَةَ', 'مَدِينَةَ', 'مُنَظَّمَةَ', 'شَاشَةَ']
+  },
+  {
+    sentence: 'ضَرَبَتِ الْفَيَضَانَاتُ مَدِينَةَ _____.',
+    hint: 'Seller _____ şehrini vurdu.',
+    answer: 'رِيزَةَ',
+    options: ['أَنْقَرَةَ', 'رِيزَةَ', 'إِسْطَنْبُولَ', 'بَيْرُوتَ']
+  },
+  {
+    sentence: 'اِنْتَقَلَتْ مُنَظَّمَةُ الْهِلَالِ الْأَحْمَرِ _____ إِلَيْهَا.',
+    hint: 'Kızılay örgütü _____ oraya hareket etti.',
+    answer: 'فَوْرًا',
+    options: ['أَمْسِ', 'فَوْرًا', 'كَثِيرًا', 'جِدًّا']
+  },
+  {
+    sentence: 'مُسَاعَدَةُ الْمُحْتَاجِينَ _____ عَلَى الْجَمِيعِ.',
+    hint: 'Muhtaçlara yardım herkese _____.',
+    answer: 'وَاجِبَةٌ',
+    options: ['مُمْكِنَةٌ', 'صَعْبَةٌ', 'وَاجِبَةٌ', 'جَمِيلَةٌ']
+  },
+  {
+    sentence: 'الصَّبْرُ يَجْعَلُ الْإِنْسَانَ رُوحَهُ _____.',
+    hint: 'Sabır insanın ruhunu _____ kılar.',
+    answer: 'قَوِيَّةً',
+    options: ['ضَعِيفَةً', 'قَوِيَّةً', 'سَعِيدَةً', 'جَمِيلَةً']
+  },
+  {
+    sentence: 'كُنْتُ _____ جِدًّا حِينَ رَأَيْتُ الْخَبَرَ.',
+    hint: 'Haberi görünce çok _____ oldum.',
+    answer: 'مُتَأَسِّفًا',
+    options: ['سَعِيدًا', 'مُتَأَسِّفًا', 'فَرِحًا', 'مُتَعَبًا']
+  },
+  {
+    sentence: 'أَصْبَحَتِ الْخَسَائِرُ _____ بَعْدَ الْفَيَضَانَاتِ.',
+    hint: 'Sellerden sonra kayıplar _____ oldu.',
+    answer: 'كَثِيرَةً',
+    options: ['قَلِيلَةً', 'كَثِيرَةً', 'جَمِيلَةً', 'سَهْلَةً']
+  },
+  {
+    sentence: 'فِي مِثْلِ هَذِهِ الْحَالَاتِ يَكُونُ _____ مُهِمًّا.',
+    hint: 'Bu gibi durumlarda _____ önemlidir.',
+    answer: 'الصَّبْرُ',
+    options: ['الْفَرَحُ', 'الصَّبْرُ', 'الْمَالُ', 'الْوَقْتُ']
+  }
+];
+
+let fillDeck = [];
+let fillIndex = 0;
+let fillCorrect = 0;
+let fillAnswered = false;
+let fillRound = 1;
+let fillTotal = 5; // questions per round
+
+function initFill() {
+  fillDeck = shuffle(allFillQuestions).slice(0, fillTotal);
+  fillIndex = 0;
+  fillCorrect = 0;
+  fillAnswered = false;
+  document.getElementById('fill-round-badge').textContent = `جولة ${toArabicNum(fillRound)} · Tur ${fillRound}`;
+  renderFill();
+}
+
+function renderFill() {
+  if (fillIndex >= fillDeck.length) {
+    const pct = Math.round((fillCorrect / fillDeck.length) * 100);
+    const stars = pct === 100 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+    document.getElementById('fill-container').innerHTML = `
+      <div style="text-align:center;padding:36px 20px;">
+        <div style="font-size:56px;margin-bottom:14px;">${pct === 100 ? '🏆' : '📊'}</div>
+        <div style="font-family:'Noto Naskh Arabic',serif;font-size:26px;color:var(--accent3);margin-bottom:6px;">${stars} أَحْسَنْتَ!</div>
+        <div style="font-family:'Lato',sans-serif;font-size:15px;color:var(--subtext);margin-bottom:6px;">
+          النتيجة · Sonuç: <strong>${fillCorrect} / ${fillDeck.length}</strong> (${pct}%)
+        </div>
+        <div style="font-family:'Lato',sans-serif;font-size:13px;color:#aaa;margin-bottom:20px;">
+          جولة جديدة بأسئلة مختلفة · Farklı sorularla yeni tur
+        </div>
+        <button class="game-btn primary" onclick="fillRound++;initFill();" style="margin-top:4px;">▶ جولة جديدة — Yeni Tur</button>
+      </div>`;
+    document.getElementById('fill-feedback').textContent = '';
+    document.getElementById('fill-score').textContent = `🏁 ${toArabicNum(fillRound)} انتهت`;
+    return;
+  }
+
+  fillAnswered = false;
+  const q = fillDeck[fillIndex];
+  document.getElementById('fill-score').textContent =
+    `${toArabicNum(fillIndex + 1)} / ${toArabicNum(fillDeck.length)}`;
+  document.getElementById('fill-round-badge').textContent =
+    `جولة ${toArabicNum(fillRound)} · Tur ${fillRound}`;
+  document.getElementById('fill-feedback').textContent = '';
+
+  const opts = shuffle(q.options);
+  document.getElementById('fill-container').innerHTML = `
+    <div class="fill-question-card">
+      <div class="fill-sentence">${q.sentence.replace('_____', '<span class="fill-blank">_____</span>')}</div>
+      <div class="fill-tr-hint">🇹🇷 ${q.hint}</div>
+      <div class="fill-options">
+        ${opts.map(o => `<button class="fill-option" onclick="checkFill(this,'${o}','${q.answer}')">${o}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function checkFill(btn, chosen, correct) {
+  if (fillAnswered) return;
+  fillAnswered = true;
+  const allBtns = document.querySelectorAll('.fill-option');
+  allBtns.forEach(b => b.classList.add('disabled'));
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    btn.classList.remove('disabled');
+    fillCorrect++;
+    document.getElementById('fill-feedback').innerHTML =
+      '<span style="color:#27ae60;font-size:16px;">✅ صحيح! Doğru! 🎉</span>';
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.textContent === correct) { b.classList.add('correct'); b.classList.remove('disabled'); }
+    });
+    document.getElementById('fill-feedback').innerHTML =
+      `<span style="color:#c0392b;font-size:14px;">✗ الإجابة الصحيحة: <strong>${correct}</strong></span>`;
+  }
+
+  setTimeout(() => { fillIndex++; renderFill(); }, 1800);
+}
+
+initFill();
+</script>
+</body>
+</html>
